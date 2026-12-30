@@ -2,9 +2,9 @@
 Contributors: materron
 Tags: podcast, analytics, statistics, op3, feed
 Requires at least: 6.3
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 2.9.3
+Stable tag: 2.9.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -178,6 +178,12 @@ Deleting the plugin from the Plugins screen removes all of its data: settings, c
 The world map used in the country statistics (`admin/img/world-map.svg`) is based on ["Simple SVG World Map"](https://github.com/flekschas/simple-world-map) by Fritz Lekschas, editing original artwork by Al MacDonald, licensed under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 
 == Changelog ==
+
+= 2.9.4 (2026-12-30) =
+* Fixed: the Feed slug field in the settings was locked for public podcasts, although sites with more than one public podcast need it. Without a slug, every feed carried the GUID of the first podcast in the list. The field can now be edited for both public and private podcasts.
+* Improvement: the help text, the placeholder and the accessible label of the Feed slug field no longer suggest that it is only for private podcasts.
+* Improvement: Spanish strings reviewed against the current glossary and style guide of the es_ES translation team.
+* Tested with WordPress 7.2.
 
 = 2.9.3 (2026-11-07) =
 * Fixed: a fatal error ("Cannot use 'true' as class name") that took down the whole site on PHP 8.0 and 8.1. Two methods used `true` as a standalone return type, which only exists from PHP 8.2, while the plugin declares PHP 8.0 as its minimum. They now return `bool`.

@@ -3,7 +3,7 @@
 # This file is distributed under the same license as the Podcast Analytics for OP3 plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Podcast Analytics for OP3 2.9.3\n"
+"Project-Id-Version: Podcast Analytics for OP3 2.9.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/podcast-analytics-for-op3\n"
 "POT-Creation-Date: 2026-07-29 00:00:00+00:00\n"
 "PO-Revision-Date: 2026-07-29 00:00:00+0000\n"
@@ -85,7 +85,7 @@ msgstr ""
 msgid "Podcasts"
 msgstr ""
 
-msgid "Add one row per podcast. The Show UUID is in the URL of your OP3 statistics page (https://op3.dev/show/{uuid}). The Podcast GUID is optional and speeds up attribution. The Feed slug (e.g. \"premiumpp\" for /feed/premiumpp/) is required for private podcasts, and optional for public ones with more than one channel. Podcasts marked as private get their own tracking endpoint instead of the OP3 prefix, and their statistics are calculated from your own database."
+msgid "Add one row per podcast. The Show UUID is in the URL of your OP3 statistics page (https://op3.dev/show/{uuid}). The Podcast GUID is optional and speeds up attribution. The Feed slug (e.g. \"premiumpp\" for /feed/premiumpp/) is required for private podcasts, and needed for public ones when the site has more than one podcast feed: without it, every feed is attributed to the first podcast. Podcasts marked as private get their own tracking endpoint instead of the OP3 prefix, and their statistics are calculated from your own database."
 msgstr ""
 
 msgid "Name"
@@ -130,10 +130,7 @@ msgstr ""
 msgid "Feed GUID"
 msgstr ""
 
-msgid "e.g. my-private-channel"
-msgstr ""
-
-msgid "Private feed slug"
+msgid "e.g. my-podcast"
 msgstr ""
 
 msgid "Badge color"

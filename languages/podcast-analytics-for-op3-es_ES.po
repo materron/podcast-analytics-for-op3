@@ -3,10 +3,10 @@
 # This file is distributed under the same license as the Podcast Analytics for OP3 plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Podcast Analytics for OP3 2.9.3\n"
+"Project-Id-Version: Podcast Analytics for OP3 2.9.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/podcast-analytics-for-op3\n"
 "POT-Creation-Date: 2026-07-29 00:00:00+00:00\n"
-"PO-Revision-Date: 2026-11-06 00:00:00+0000\n"
+"PO-Revision-Date: 2026-12-30 00:00:00+0000\n"
 "Last-Translator: Miguel Angel Terron Bote <materron@gmail.com>\n"
 "Language-Team: Spanish <es@li.org>\n"
 "Language: es_ES\n"
@@ -23,13 +23,13 @@ msgid "Podcast %d"
 msgstr "Podcast %d"
 
 msgid "Podcast Analytics for OP3 has been updated to v2.0. Your podcast settings have been migrated automatically, but please verify your Bearer Token in the %s."
-msgstr "Podcast Analytics para OP3 se ha actualizado a la v2.0. Tus ajustes de podcast se han migrado automáticamente, pero verifica tu Bearer Token en %s."
+msgstr "Podcast Analytics for OP3 se ha actualizado a la v2.0. Tus ajustes de podcast se han migrado automáticamente, pero verifica tu Bearer Token en %s."
 
 msgid "OP3 Settings page"
 msgstr "la página de ajustes de OP3"
 
 msgid "Podcast Analytics for OP3"
-msgstr "Podcast Analytics para OP3"
+msgstr "Podcast Analytics for OP3"
 
 msgid "OP3 Analytics"
 msgstr "OP3 Analytics"
@@ -71,7 +71,7 @@ msgid "Get your bearer token at %s. Important: the bearer token is NOT the API K
 msgstr "Obtén tu bearer token en %s. Importante: el bearer token NO es la API Key — para verlo haz clic en «Regenerate token» y cópialo desde ahí. Un mismo token sirve para todos tus podcasts."
 
 msgid "MaxMind license key (optional)"
-msgstr "MaxMind license key (opcional)"
+msgstr "Clave de licencia de MaxMind (opcional)"
 
 msgid "Only needed for private podcasts: enables listener country/region in their statistics. Free at %s."
 msgstr "Solo necesario para podcasts privados: activa el país/región del oyente en sus estadísticas. Gratis en %s."
@@ -85,8 +85,8 @@ msgstr "La descarga inicial de la base de datos está en curso (puede tardar uno
 msgid "Podcasts"
 msgstr "Podcasts"
 
-msgid "Add one row per podcast. The Show UUID is in the URL of your OP3 statistics page (https://op3.dev/show/{uuid}). The Podcast GUID is optional and speeds up attribution. The Feed slug (e.g. \"premiumpp\" for /feed/premiumpp/) is required for private podcasts, and optional for public ones with more than one channel. Podcasts marked as private get their own tracking endpoint instead of the OP3 prefix, and their statistics are calculated from your own database."
-msgstr "Añade una fila por cada podcast. El UUID del programa está en la URL de tu página de estadísticas en OP3 (https://op3.dev/show/{uuid}). El Podcast GUID es opcional y acelera la atribución. El Feed slug (por ejemplo, «premiumpp» para /feed/premiumpp/) es obligatorio para los podcasts privados y opcional para los públicos con más de un canal. Los podcasts marcados como privados no llevan el prefijo de OP3, sino un punto de acceso de seguimiento propio, y sus estadísticas se calculan con tu propia base de datos."
+msgid "Add one row per podcast. The Show UUID is in the URL of your OP3 statistics page (https://op3.dev/show/{uuid}). The Podcast GUID is optional and speeds up attribution. The Feed slug (e.g. \"premiumpp\" for /feed/premiumpp/) is required for private podcasts, and needed for public ones when the site has more than one podcast feed: without it, every feed is attributed to the first podcast. Podcasts marked as private get their own tracking endpoint instead of the OP3 prefix, and their statistics are calculated from your own database."
+msgstr "Añade una fila por cada podcast. El UUID del programa está en la URL de tu página de estadísticas en OP3 (https://op3.dev/show/{uuid}). El GUID del podcast es opcional y acelera la atribución. El slug del feed (por ejemplo, «premiumpp» para /feed/premiumpp/) es obligatorio para los podcasts privados y necesario para los públicos si el sitio tiene más de un feed de podcast: sin él, todos los feeds se atribuyen al primer podcast. Los podcasts marcados como privados no llevan el prefijo de OP3, sino un punto de conexión de seguimiento propio, y sus estadísticas se calculan con tu propia base de datos."
 
 msgid "Name"
 msgstr "Nombre"
@@ -95,10 +95,10 @@ msgid "Show UUID"
 msgstr "UUID del programa"
 
 msgid "Podcast GUID (optional)"
-msgstr "Podcast GUID (opcional)"
+msgstr "GUID del podcast (opcional)"
 
 msgid "Feed slug"
-msgstr "Feed slug"
+msgstr "Slug del feed"
 
 msgid "Color"
 msgstr "Color"
@@ -116,7 +116,7 @@ msgid "%1$s (podcast %2$d)"
 msgstr "%1$s (podcast %2$d)"
 
 msgid "My Podcast"
-msgstr "Mi Podcast"
+msgstr "Mi podcast"
 
 msgid "Podcast name"
 msgstr "Nombre del podcast"
@@ -130,11 +130,8 @@ msgstr "opcional"
 msgid "Feed GUID"
 msgstr "GUID del feed"
 
-msgid "e.g. my-private-channel"
-msgstr "ej: mi-canal-privado"
-
-msgid "Private feed slug"
-msgstr "Slug del feed privado"
+msgid "e.g. my-podcast"
+msgstr "p. ej., mi-podcast"
 
 msgid "Badge color"
 msgstr "Color del distintivo"
@@ -143,7 +140,7 @@ msgid "Private podcast"
 msgstr "Podcast privado"
 
 msgid "Remove"
-msgstr "Eliminar"
+msgstr "Quitar"
 
 msgid "Settings saved and alert check run."
 msgstr "Ajustes guardados y comprobación de alertas ejecutada."
@@ -263,7 +260,7 @@ msgid "Print / PDF"
 msgstr "Imprimir / PDF"
 
 msgid "Tired of editing audio, adding music, and normalizing levels before publishing your podcast? You talk, VozCaster takes care of the rest and leaves the episode in your WordPress, free, in minutes."
-msgstr "¿Cansado de editar audios, meter melodías y normalizar para publicar tu podcast? Tú hablas, del resto se ocupa VozCaster: el episodio aparece en tu WordPress, gratis, en minutos."
+msgstr "¿Te cansa editar audios, meter melodías y normalizar para publicar tu podcast? Tú hablas, del resto se ocupa VozCaster: el episodio aparece en tu WordPress, gratis, en minutos."
 
 msgid "Try it free →"
 msgstr "Descúbrelo gratis →"
@@ -281,7 +278,7 @@ msgid "App comparison across podcasts"
 msgstr "Comparativa de apps entre podcasts"
 
 msgid "App and device split for each podcast, side by side, to compare listening habits across shows."
-msgstr "Reparto de apps y dispositivos de cada podcast, uno al lado del otro, para comparar hábitos de escucha entre shows."
+msgstr "Reparto de apps y dispositivos de cada podcast, uno al lado del otro, para comparar hábitos de escucha entre programas."
 
 msgid "Country"
 msgstr "País"
@@ -362,7 +359,7 @@ msgid "unique listeners"
 msgstr "oyentes únicos"
 
 msgid "Approximate for private podcasts over periods longer than 24h."
-msgstr "Aproximado para podcasts privados en periodos superiores a 24h."
+msgstr "Aproximado para podcasts privados en periodos superiores a 24 h."
 
 msgid "No download data available yet."
 msgstr "Aún no hay datos de descargas disponibles."
@@ -389,10 +386,10 @@ msgid "Data cached for 1 hour."
 msgstr "Datos en caché durante 1 hora."
 
 msgid "Approximate over periods longer than 24h."
-msgstr "Aproximado en periodos superiores a 24h."
+msgstr "Aproximado en periodos superiores a 24 h."
 
 msgid "Live data from your own tracking endpoint (not cached)."
-msgstr "Datos en vivo de tu propio endpoint de seguimiento (sin caché)."
+msgstr "Datos en vivo de tu propio punto de conexión de seguimiento (sin caché)."
 
 msgid "Data cached for 1 hour. %s"
 msgstr "Datos en caché durante 1 hora. %s"
@@ -440,10 +437,10 @@ msgid "Could not parse OP3 API response."
 msgstr "No se ha podido interpretar la respuesta de la API de OP3."
 
 msgid "No MaxMind license key configured."
-msgstr "No hay ninguna licencia de MaxMind configurada."
+msgstr "No hay ninguna clave de licencia de MaxMind configurada."
 
 msgid "GeoLite2 CSV files not found in downloaded archive."
-msgstr "No se han encontrado los ficheros CSV de GeoLite2 en el archivo descargado."
+msgstr "No se han encontrado los archivos CSV de GeoLite2 en el archivo comprimido descargado."
 
 msgid "Could not open GeoLite2 blocks CSV."
 msgstr "No se ha podido abrir el CSV de bloques de GeoLite2."

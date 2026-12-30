@@ -299,7 +299,7 @@ class OP3PA_Admin {
 
 				<h2><?php esc_html_e( 'Podcasts', 'podcast-analytics-for-op3' ); ?></h2>
 				<p class="description">
-					<?php esc_html_e( 'Add one row per podcast. The Show UUID is in the URL of your OP3 statistics page (https://op3.dev/show/{uuid}). The Podcast GUID is optional and speeds up attribution. The Feed slug (e.g. "premiumpp" for /feed/premiumpp/) is required for private podcasts, and optional for public ones with more than one channel. Podcasts marked as private get their own tracking endpoint instead of the OP3 prefix, and their statistics are calculated from your own database.', 'podcast-analytics-for-op3' ); ?>
+					<?php esc_html_e( 'Add one row per podcast. The Show UUID is in the URL of your OP3 statistics page (https://op3.dev/show/{uuid}). The Podcast GUID is optional and speeds up attribution. The Feed slug (e.g. "premiumpp" for /feed/premiumpp/) is required for private podcasts, and needed for public ones when the site has more than one podcast feed: without it, every feed is attributed to the first podcast. Podcasts marked as private get their own tracking endpoint instead of the OP3 prefix, and their statistics are calculated from your own database.', 'podcast-analytics-for-op3' ); ?>
 				</p>
 
 				<table class="wp-list-table widefat fixed op3pa-podcasts-table" id="op3pa-podcasts-table">
@@ -347,14 +347,12 @@ class OP3PA_Admin {
 			}
 		});
 
-		/* Toggle UUID/GUID vs Feed slug depending on the "Privado" checkbox. */
+		/* UUID and GUID only apply to public podcasts. The feed slug applies to both. */
 		function op3paUpdateRowPrivacy( row ) {
 			var isPrivate = row.querySelector('.col-private input[type="checkbox"]').checked;
 			var uuid = row.querySelector('input[name$="[show_uuid]"]');
 			var guid = row.querySelector('input[name$="[guid]"]');
-			var slug = row.querySelector('input[name$="[feed_slug]"]');
 			[ uuid, guid ].forEach( function( el ) { el.classList.toggle( 'op3pa-field-disabled', isPrivate ); } );
-			slug.classList.toggle( 'op3pa-field-disabled', ! isPrivate );
 		}
 		document.querySelectorAll( '#op3pa-podcasts-body .op3pa-podcast-row' ).forEach( op3paUpdateRowPrivacy );
 		document.getElementById('op3pa-podcasts-body').addEventListener('change', function(e) {
@@ -412,8 +410,8 @@ class OP3PA_Admin {
 			<td>
 				<input type="text" name="op3pa_podcasts[<?php echo esc_attr( $i ); ?>][feed_slug]"
 					value="<?php echo esc_attr( $podcast['feed_slug'] ?? '' ); ?>"
-					class="regular-text" placeholder="<?php esc_attr_e( 'e.g. my-private-channel', 'podcast-analytics-for-op3' ); ?>"
-					aria-label="<?php echo esc_attr( self::row_field_label( $i, __( 'Private feed slug', 'podcast-analytics-for-op3' ) ) ); ?>" />
+					class="regular-text" placeholder="<?php esc_attr_e( 'e.g. my-podcast', 'podcast-analytics-for-op3' ); ?>"
+					aria-label="<?php echo esc_attr( self::row_field_label( $i, __( 'Feed slug', 'podcast-analytics-for-op3' ) ) ); ?>" />
 			</td>
 			<td class="col-color">
 				<input type="color" name="op3pa_podcasts[<?php echo esc_attr( $i ); ?>][color]"
@@ -444,7 +442,7 @@ class OP3PA_Admin {
 			<td><input type="text" name="op3pa_podcasts[__INDEX__][name]" class="regular-text" placeholder="<?php esc_attr_e( 'My Podcast', 'podcast-analytics-for-op3' ); ?>" aria-label="<?php esc_attr_e( 'Podcast name', 'podcast-analytics-for-op3' ); ?>" /></td>
 			<td><input type="text" name="op3pa_podcasts[__INDEX__][show_uuid]" class="regular-text" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" aria-label="<?php esc_attr_e( 'OP3 show UUID', 'podcast-analytics-for-op3' ); ?>" /></td>
 			<td><input type="text" name="op3pa_podcasts[__INDEX__][guid]" class="regular-text" placeholder="<?php esc_attr_e( 'optional', 'podcast-analytics-for-op3' ); ?>" aria-label="<?php esc_attr_e( 'Feed GUID', 'podcast-analytics-for-op3' ); ?>" /></td>
-			<td><input type="text" name="op3pa_podcasts[__INDEX__][feed_slug]" class="regular-text" placeholder="<?php esc_attr_e( 'e.g. my-private-channel', 'podcast-analytics-for-op3' ); ?>" aria-label="<?php esc_attr_e( 'Private feed slug', 'podcast-analytics-for-op3' ); ?>" /></td>
+			<td><input type="text" name="op3pa_podcasts[__INDEX__][feed_slug]" class="regular-text" placeholder="<?php esc_attr_e( 'e.g. my-podcast', 'podcast-analytics-for-op3' ); ?>" aria-label="<?php esc_attr_e( 'Feed slug', 'podcast-analytics-for-op3' ); ?>" /></td>
 			<td class="col-color"><input type="color" name="op3pa_podcasts[__INDEX__][color]" value="#0066cc" aria-label="<?php esc_attr_e( 'Badge color', 'podcast-analytics-for-op3' ); ?>" /></td>
 			<td class="col-private"><input type="checkbox" name="op3pa_podcasts[__INDEX__][private]" value="1" aria-label="<?php esc_attr_e( 'Private podcast', 'podcast-analytics-for-op3' ); ?>" /></td>
 			<td class="col-remove"><button type="button" class="button-link op3pa-remove-row" aria-label="<?php esc_attr_e( 'Remove', 'podcast-analytics-for-op3' ); ?>">✕</button></td>
